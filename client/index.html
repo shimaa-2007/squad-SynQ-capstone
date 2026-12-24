@@ -45,6 +45,9 @@
     </div>
   </nav>
 
+  <!-- Toast Notification (Success / Error Feedback) -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
   <main class="container">
 
     <header class="hub-header">
@@ -86,10 +89,10 @@
             <div class="completion-box">
               <div class="completion-box__top">
                 <span class="completion-label">OVERALL COMPLETION</span>
-                <span class="completion-percent">65%</span>
+                <span id="completion-percent" class="completion-percent">0%</span>
               </div>
-              <progress class="completion-bar" value="65" max="100">65%</progress>
-              <p class="completion-subtext">13 of 20 deliverables verified</p>
+              <progress id="completion-bar" class="completion-bar" value="0" max="100">0%</progress>
+              <p id="completion-subtext" class="completion-subtext">0 of 0 deliverables verified</p>
             </div>
 
             <footer class="folder-card__footer">
@@ -111,81 +114,48 @@
 
       <section class="tasks-column" aria-labelledby="tasks-heading">
 
-        <input type="radio" name="ui-state" id="radio-normal" class="state-radio" checked>
-        <input type="radio" name="ui-state" id="radio-loading" class="state-radio">
-        <input type="radio" name="ui-state" id="radio-error" class="state-radio">
-        <input type="radio" name="ui-state" id="radio-empty" class="state-radio">
-
         <header class="tasks-header">
           <div>
             <h2 id="tasks-heading" class="tasks-title">Deliverables &amp; Tasks</h2>
-            <p class="tasks-subtitle">Check off tasks or preview system states</p>
+            <p class="tasks-subtitle">Live CRUD workspace with deterministic UI states</p>
           </div>
 
-          <div class="state-switcher" role="group" aria-label="Preview UI States">
-            <label for="radio-normal" class="switcher-btn">Tasks</label>
-            <label for="radio-loading" class="switcher-btn">Loading</label>
-            <label for="radio-error" class="switcher-btn">Error</label>
-            <label for="radio-empty" class="switcher-btn">Empty</label>
+          <div class="header-actions">
+            <!-- State Simulator for Demo/QA -->
+            <div class="state-switcher" role="group" aria-label="Simulate API States">
+              <button type="button" class="switcher-btn active" data-sim="normal">Tasks</button>
+              <button type="button" class="switcher-btn" data-sim="loading">Loading</button>
+              <button type="button" class="switcher-btn" data-sim="error">Error</button>
+              <button type="button" class="switcher-btn" data-sim="empty">Empty</button>
+            </div>
+            <button type="button" id="open-add-modal-btn" class="btn-add">+ Add Task</button>
           </div>
         </header>
 
-        <ul id="tasks-container" class="task-list state-panel panel-normal">
-          <li class="task-row">
-            <div class="task-row__left">
-              <input type="checkbox" id="task-1" class="task-check" checked>
-              <label for="task-1" class="task-name">Design Database ERD Schema</label>
-            </div>
-            <div class="task-row__right">
-              <span class="prio-tag prio--high">HIGH</span>
-              <span class="task-owner">Rahma</span>
-              <time class="task-due" datetime="2026-12-10">Dec 10</time>
-            </div>
-          </li>
+        <!-- Dynamic Task List -->
+        <ul id="tasks-container" class="task-list"></ul>
 
-          <li class="task-row">
-            <div class="task-row__left">
-              <input type="checkbox" id="task-2" class="task-check">
-              <label for="task-2" class="task-name">Build Responsive Project Cards</label>
-            </div>
-            <div class="task-row__right">
-              <span class="prio-tag prio--medium">MEDIUM</span>
-              <span class="task-owner">Sohila</span>
-              <time class="task-due" datetime="2026-12-15">Dec 15</time>
-            </div>
-          </li>
-
-          <li class="task-row">
-            <div class="task-row__left">
-              <input type="checkbox" id="task-3" class="task-check">
-              <label for="task-3" class="task-name">Integrate GitHub Commit Evidence API</label>
-            </div>
-            <div class="task-row__right">
-              <span class="prio-tag prio--high">HIGH</span>
-              <span class="task-owner">Jana</span>
-              <time class="task-due" datetime="2026-12-20">Dec 20</time>
-            </div>
-          </li>
-        </ul>
-
-        <div id="loading-state" class="state-box loading-box state-panel panel-loading" role="status" aria-live="polite">
+        <!-- Loading State -->
+        <div id="loading-state" class="state-box loading-box hidden" role="status" aria-live="polite">
           <div class="spinner" aria-hidden="true"></div>
           <p class="state-msg">Loading deliverables &amp; evidence...</p>
         </div>
 
-        <div id="error-state" class="state-box error-box state-panel panel-error" role="alert">
+        <!-- Error State -->
+        <div id="error-state" class="state-box error-box hidden" role="alert">
           <div>
             <strong class="error-box__title">Failed to load deliverables</strong>
             <p id="error-message" class="error-box__desc">Unable to reach API. Please check your connection and retry.</p>
           </div>
-          <label id="retry-btn" for="radio-normal" class="btn-retry">Retry</label>
+          <button type="button" id="retry-btn" class="btn-retry">Retry</button>
         </div>
 
-        <div id="empty-state" class="state-box empty-box state-panel panel-empty">
+        <!-- Empty State -->
+        <div id="empty-state" class="state-box empty-box hidden">
           <div class="empty-box__icon" aria-hidden="true">📂</div>
           <h3 class="empty-box__title">No deliverables yet</h3>
           <p class="empty-box__desc">Start tracking squad contributions by adding your first deliverable task.</p>
-          <label id="add-first-btn" for="radio-normal" class="btn-add">+ Add Deliverable</label>
+          <button type="button" id="add-first-btn" class="btn-add">+ Add Deliverable</button>
         </div>
 
       </section>
@@ -193,5 +163,50 @@
 
   </main>
 
+  <!-- Create / Edit Task Modal -->
+  <div id="task-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Add Deliverable</h3>
+        <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <input type="hidden" id="task-id-input">
+
+        <div class="form-group">
+          <label for="task-title-input">Task Title *</label>
+          <input type="text" id="task-title-input" placeholder="e.g., Connect Express CRUD routes" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-priority-input">Priority</label>
+            <select id="task-priority-input">
+              <option value="HIGH">HIGH</option>
+              <option value="MEDIUM" selected>MEDIUM</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-owner-input">Owner *</label>
+            <input type="text" id="task-owner-input" placeholder="e.g., Sohila" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="task-due-input">Due Date *</label>
+          <input type="date" id="task-due-input" required>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal-btn" class="btn-secondary">Cancel</button>
+          <button type="submit" id="save-task-btn" class="btn-add">Save Deliverable</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
