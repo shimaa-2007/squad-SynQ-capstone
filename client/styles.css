@@ -653,3 +653,190 @@ body {
   border-color: #141226;
   box-shadow: 5px 5px 0 #141226;
 }
+/* === Additions for Live CRUD, Modal, Actions & Toast === */
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.switcher-btn {
+  border: none;
+  background: transparent;
+}
+
+.switcher-btn.active {
+  background-color: #141226;
+  color: #FFFFFF;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-icon {
+  background: #F8FAFC;
+  border: 1.5px solid #141226;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #141226;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn-icon:hover {
+  background-color: #E2E8F0;
+}
+
+.btn-icon--danger {
+  color: #BE123C;
+  border-color: #BE123C;
+  background-color: #FFF1F2;
+}
+
+.btn-icon--danger:hover {
+  background-color: #FFE4E6;
+}
+
+.btn-add:disabled,
+.btn-retry:disabled,
+.btn-icon:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(13, 9, 43, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-card {
+  background-color: #FFFFFF;
+  border: 2px solid #141226;
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 #141226;
+  width: 100%;
+  max-width: 460px;
+  padding: 24px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #141226;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: #64748B;
+  cursor: pointer;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.form-group input,
+.form-group select {
+  padding: 9px 12px;
+  border: 2px solid #141226;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: #141226;
+  background-color: #FFFFFF;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.btn-secondary {
+  background-color: #F1F5F9;
+  color: #141226;
+  border: 2px solid #141226;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1100;
+}
+
+.toast {
+  background-color: #141226;
+  color: #FFFFFF;
+  border: 2px solid #141226;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 4px 4px 0 #6D28D9;
+}
+
+.toast--error {
+  background-color: #9F1239;
+  border-color: #9F1239;
+  box-shadow: 4px 4px 0 #141226;
+}
+
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
